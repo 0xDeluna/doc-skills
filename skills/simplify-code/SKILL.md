@@ -1,5 +1,5 @@
 ---
-name: simplify
+name: simplify-code
 description: Simplify changed or named working code when a cleanup is requested for avoidable complexity, duplication, nesting, types, names, or comments. Preserve observable behavior.
 ---
 
