@@ -82,10 +82,10 @@ Apply the baseline prompt above, plus these explicit review rules:
 
 9. **Enforce comment discipline.**
    - Comments must carry what the code cannot express; delete restatements of the code.
-   - A one-line function comment answers context, what it does, and what it returns; skip it when the name and signature already answer all three.
-   - Require JSDoc on exported, public, utility, and non-obvious functions: context, why it exists, inputs, return value, and important failure behavior.
-   - Section comments name a group's goal, not its mechanics.
-   - Flag comments inside markup except short layout separators, and keep comment lines at 80 characters or fewer.
+   - A one-line `//` comment above an internal non-obvious function answers context, what it does, and what it returns; skip it when the name and signature already answer all three.
+   - Require JSDoc on exported, public, helper, and utility functions: single-line for small helpers, or multi-line with parameter and return types, why it exists, and important failure behavior.
+   - Section comments name a group's goal, not its mechanics. Place comments about a specific key, value, or argument at the end of that line (not above it).
+   - Flag `// ---` dividers, boxed banners, comments inside markup other than short `{/* heading */}` layout separators, and single-line comments over 80 characters.
 
 10. **Enforce fail-early (negative-space) structure.**
     - Invalid, undefined, and unauthorized states are checked first and return or throw immediately; the valid path comes last and stays straight.
@@ -138,7 +138,7 @@ Escalate findings when you see:
 - `enum` usage where a string literal union is the whole contract, or widened literals that should be locked with `as const`.
 - Nested ternaries where `if` branches or a small named function would read faster.
 - Vague, unit-less, misleading, or verbose names.
-- Comments that restate the code, missing JSDoc on exported or non-obvious functions, or section comments describing mechanics instead of goals.
+- Comments that restate the code, missing JSDoc on exported, public, helper, or utility functions, section comments describing mechanics instead of goals, `// ---` banners, or key/value comments placed above their line instead of at line end.
 - Valid-state-first functions where fail-early guard clauses would flatten the nesting.
 - User-facing errors that leak stack traces, HTTP codes, or internal names; internal errors that log too little or fail ungracefully.
 - Error handling removed or weakened by the change.

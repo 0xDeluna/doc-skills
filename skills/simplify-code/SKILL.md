@@ -81,10 +81,11 @@ Do not change the code yet. Examine every part in the scope with the two questio
   A passing lint check does not show that the code is clean. Fix the cause.
 
 - **Comments that do not help.**
-  - Remove a comment that tells what the code does or how it does it, also when it is written as a reason. Example: `// sort first so the binary search works`.
+  - Remove a comment that repeats the function name, the next line, or obvious syntax. Example: `// get user` above `getUser(id)`.
   - Remove a comment that is not true now, and a reference to a plan, such as "decision 5.2", "Phase 3", or "step 12". Write the rule itself in one sentence, or remove the comment.
   - Remove the comment of a work-around when you remove the work-around. Example: `// wait 100ms because the cache is not ready`.
-  - Keep a comment about a fact outside the code, which the code cannot show. Example: `// the proxy drops websockets, so we poll`.
+  - Remove banner separators such as `// ---` or boxed headers.
+  - Keep concise signposts and external context: 1-line function context comments (or JSDoc) for non-obvious functions, short chunk labels in large functions, 1-line file section labels, JSX/HTML `{/* heading */}` region markers, end-of-line key/value notes (`// 5 min TTL`), and facts outside the code (`// the proxy drops websockets, so we poll`).
 - **Tests that do not find bugs.** A test must fail when the business work breaks, and only then. Remove tests that cannot fail, tests that only repeat the calculation of the code, and tests of removed helpers that a different test covers. Change a test that depends on internal code so that it tests the behavior. Merge copied test setup.
 - **Broken repository rules.** Compare each changed file with the repository rules. If the design must break a rule, tell the user. Ask to change the rule in the same PR.
 
@@ -126,7 +127,7 @@ This step is complete when all checks pass and the diff obeys the two limits.
 
 Give the user the decision log. Also tell the user:
 
-- which checks you ran, and what you could not check;
+- any check that failed or that you could not run;
 - the list of items outside the scope, bugs, and business logic questions that you did not change.
 
 ## Decision log
