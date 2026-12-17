@@ -72,12 +72,13 @@ Use for READMEs, RFCs, PR bodies, and commit messages.
 
 Use to recover context across threads or stop recurring agent mistakes.
 
-| Skill                                        | Invocation | Origin / inspiration           | When to use                                                                                                               |
-| -------------------------------------------- | ---------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| [`catch-up`](skills/catch-up/SKILL.md)       | Manual     | poteto / Cursor team (adapted) | Summarize what changed since your last message with small visuals and pending decisions.                                  |
-| [`resume-from`](skills/resume-from/SKILL.md) | Automatic  | Original                       | Continue work from a recent Claude Code, Codex, or Grok session (`/resume-from claude\|codex\|grok [id or description]`). |
-| [`guardrail`](skills/guardrail/SKILL.md)     | Manual     | poteto / Cursor team (adapted) | Turn repeated agent mistakes into architecture, types, lints, or tests instead of more prose.                             |
-| [`reflect`](skills/reflect/SKILL.md)         | Manual     | poteto / Cursor team           | Turn lessons from a finished task into concrete skill edits.                                                              |
+| Skill                                                | Invocation | Origin / inspiration           | When to use                                                                                                               |
+| ---------------------------------------------------- | ---------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| [`catch-up`](skills/catch-up/SKILL.md)               | Manual     | poteto / Cursor team (adapted) | Summarize what changed since your last message with small visuals and pending decisions.                                  |
+| [`resume-from`](skills/resume-from/SKILL.md)         | Automatic  | Original                       | Continue work from a recent Claude Code, Codex, or Grok session (`/resume-from claude\|codex\|grok [id or description]`). |
+| [`clean-artifacts`](skills/clean-artifacts/SKILL.md) | Manual     | Original                       | List files, caches, and processes the session left behind (except `/tmp`), then remove only what you confirm.             |
+| [`guardrail`](skills/guardrail/SKILL.md)             | Manual     | poteto / Cursor team (adapted) | Turn repeated agent mistakes into architecture, types, lints, or tests instead of more prose.                             |
+| [`reflect`](skills/reflect/SKILL.md)                 | Manual     | poteto / Cursor team           | Turn lessons from a finished task into concrete skill edits.                                                              |
 
 ## Code review skills compared
 
